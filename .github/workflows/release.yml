@@ -25,17 +25,15 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup pnpm and Node.js
-        uses: pnpm/setup@703c52620218391530e48b9e8870d5c0082e1b9b # v2.1.0
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           runtime: node@24
-          cache: true
-
-      - name: Update npm
-        # npm version npm 11.5.1 or later needed for Trusted Publishing
-        run: npm install -g npm@latest
+          # No store cache in the publishing job: other workflow runs must not
+          # be able to poison what gets published.
+          cache: false
 
       - name: Create Release Pull Request or Publish to npm
-        uses: changesets/action@8488615a623b1b9c987934bb89eae8af6a946ac1 # v2.1.1
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
           publish-script: pnpm release
         env:

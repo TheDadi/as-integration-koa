@@ -4,7 +4,7 @@ A lightweight Koa integration for `@apollo/server`, providing:
 
 -   Simple, modern Koa middleware
 -   Strong TypeScript context typing
--   Compatible with Apollo Server v5
+-   Compatible with Apollo Server v6 (Node.js >= 22.18)
 
 ------------------------------------------------------------------------
 

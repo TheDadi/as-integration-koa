@@ -1,7 +1,7 @@
 import { ApolloServer } from '@apollo/server';
-import { expect, it, jest } from '@jest/globals';
 import koa from 'koa';
 import request from 'supertest';
+import { expect, it, vi } from 'vitest';
 import { koaMiddleware } from '../index.js';
 
 it('not calling start causes a clear error', async () => {
@@ -12,7 +12,7 @@ it('not calling start causes a clear error', async () => {
 it('calls middlewares defined after it', async () => {
   const server = new ApolloServer({ typeDefs: 'type Query {f: ID}' });
   const app = new koa();
-  const spy = jest.fn();
+  const spy = vi.fn();
 
   await server.start();
 

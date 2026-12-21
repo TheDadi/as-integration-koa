@@ -5,6 +5,8 @@ on:
   pull_request:
     types: [labeled]
 
+permissions: {}
+
 jobs:
   check:
     if: ${{ github.event.review.state == 'approved' || contains(github.event.pull_request.labels.*.name, 'ready-for-preview') }}
@@ -22,12 +24,17 @@ jobs:
     needs: check
     if: needs.check.outputs.has-permissions == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout Repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The build runs pull request code; don't leave the token in .git/config.
+          persist-credentials: false
 
       - name: Setup pnpm and Node.js
-        uses: pnpm/setup@703c52620218391530e48b9e8870d5c0082e1b9b # v2.1.0
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           runtime: node@24
           cache: true
@@ -35,4 +42,4 @@ jobs:
       - name: Build Package
         run: pnpm build
 
-      - run: pnpm dlx pkg-pr-new publish
+      - run: pnpm exec pkg-pr-new publish
