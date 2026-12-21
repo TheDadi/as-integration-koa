@@ -1,5 +1,15 @@
+# Only install versions published at least 7 days ago (minutes).
+# Setting it explicitly also makes it strict: no fallback to newer versions.
+minimumReleaseAge: 10080
+
+# Fail if a package's publish trust (trusted publisher / provenance) regressed.
+# Versions older than 30 days are exempt.
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 43200
+
+# pnpm defaults, pinned so a default change can't loosen them.
+blockExoticSubdeps: true
+strictDepBuilds: true
+
 allowBuilds:
   '@apollo/protobufjs': true
-  '@parcel/watcher': true
-  '@swc/core': true
-  unrs-resolver: true

@@ -4,6 +4,5 @@
     "interface": true,
     "type": true
   },
-  "tags": ["-lintignore"],
-  "ignoreDependencies": ["@swc/core"]
+  "tags": ["-lintignore"]
 }

@@ -5,10 +5,12 @@ import type { CreateServerForIntegrationTestsOptions } from '@apollo/server-inte
 import { defineIntegrationTestSuite } from '@apollo/server-integration-testsuite';
 import cors from '@koa/cors';
 import Koa from 'koa';
+import * as vitest from 'vitest';
 import { koaMiddleware } from '../index.js';
 import { urlForHttpServer } from './utils.js';
 
 defineIntegrationTestSuite(
+  vitest,
   async (
     serverOptions: ApolloServerOptions<BaseContext>,
     testOptions?: CreateServerForIntegrationTestsOptions,
@@ -36,7 +38,9 @@ defineIntegrationTestSuite(
       }),
     );
     await new Promise<void>((resolve) => {
-      httpServer.listen({ port: 0 }, resolve);
+      // Explicit IPv4 loopback: on macOS a wildcard bind can collide with
+      // another process on the same ephemeral port, making tests flaky.
+      httpServer.listen({ port: 0, host: '127.0.0.1' }, resolve);
     });
     return { server, url: urlForHttpServer(httpServer) };
   },
