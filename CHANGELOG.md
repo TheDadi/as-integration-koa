@@ -1,5 +1,11 @@
 # @thedadi/as-integration-koa
 
+## 2.0.0
+
+### Major Changes
+
+- [#5](https://github.com/TheDadi/as-integration-koa/pull/5) [`08ad19e`](https://github.com/TheDadi/as-integration-koa/commit/08ad19e6c31b7d77f7cfccb2ce5fd0750b3665a9) Thanks [@TheDadi](https://github.com/TheDadi)! - Require Apollo Server 6 (`@apollo/server@^6.0.0`) and Node.js >= 22.18. Apollo Server 5 is no longer supported.
+
 ## 1.0.2
 
 ### Patch Changes
